@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>주문 관리 — 향이네 농장 관리자</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="img/favicon/favicon-48.png" />
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/style.css?v=16" />
+  <link rel="stylesheet" href="css/admin.css?v=2" />
+</head>
+<body class="admin is-locked">
+  <!-- 로그인 화면 -->
+  <section class="login" id="loginScreen">
+    <form class="login__panel" id="loginForm" novalidate>
+      <a href="index.html" class="logo"><img class="logo__img" src="img/logo-nav.png" alt="" width="50" height="36" />향이네 농장 <span class="admin-tag">Admin</span></a>
+      <h1>관리자 로그인</h1>
+      <p>주문 관리를 위해 로그인해 주세요.</p>
+      <div class="form-field">
+        <label for="loginId">아이디</label>
+        <input class="input" id="loginId" autocomplete="username" autocapitalize="off" spellcheck="false" />
+      </div>
+      <div class="form-field">
+        <label for="loginPw">비밀번호</label>
+        <input class="input" id="loginPw" type="password" autocomplete="current-password" />
+      </div>
+      <p class="login__error" id="loginError" role="alert"></p>
+      <button type="submit" class="btn btn--black btn--block" id="loginBtn">로그인</button>
+      <a href="index.html" class="login__back">← 쇼핑몰로 돌아가기</a>
+    </form>
+  </section>
+
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <a href="admin.html" class="logo"><img class="logo__img" src="img/logo-nav.png" alt="" width="50" height="36" />향이네 농장 <span class="admin-tag">Admin</span></a>
+      <div class="admin-header__right">
+        <a href="index.html" class="admin-header__link">쇼핑몰 보기 ↗</a>
+        <button type="button" class="link-btn" id="logoutBtn">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-title">
+      <div>
+        <h1>주문 관리</h1>
+        <p id="summaryText">전체 주문</p>
+      </div>
+      <div class="admin-title__actions">
+        <button class="btn btn--sm" id="resetBtn" type="button" title="데모 데이터로 초기화">데모 초기화</button>
+        <div class="dropdown" id="excelDropdown">
+          <button class="btn btn--sm btn--black" id="excelBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+            엑셀 다운로드
+          </button>
+          <div class="dropdown__menu" role="menu">
+            <button type="button" role="menuitem" data-scope="selected">
+              <span>선택한 주문</span><b id="dlSelected">0건</b>
+            </button>
+            <button type="button" role="menuitem" data-scope="filtered">
+              <span>현재 검색 결과</span><b id="dlFiltered">0건</b>
+            </button>
+            <small>XLSX 파일로 저장됩니다</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상태 요약 -->
+    <div class="stats" id="stats"></div>
+
+    <!-- 검색 / 필터 -->
+    <form class="filterbar" id="filterForm" onsubmit="return false">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="주문번호, 주문자, 상품명 검색" aria-label="검색" />
+      </div>
+      <select id="fVariety" class="select" aria-label="품목">
+        <option value="">전체 품목</option>
+      </select>
+      <select id="fPay" class="select" aria-label="입금 상태">
+        <option value="">입금 상태</option>
+      </select>
+      <select id="fShip" class="select" aria-label="배송 상태">
+        <option value="">배송 상태</option>
+      </select>
+      <button type="button" class="link-btn" id="clearFilters">필터 초기화</button>
+    </form>
+
+    <!-- 다중 선택 도구모음 -->
+    <div class="bulkbar" id="bulkbar" hidden>
+      <div class="bulkbar__count"><b id="selCount">0</b>건 선택됨 <button type="button" class="link-btn" id="clearSel">선택 해제</button></div>
+      <div class="bulkbar__actions">
+        <button type="button" class="btn btn--sm" data-action="pay">입금 확인</button>
+        <button type="button" class="btn btn--sm" data-action="ready">배송 준비</button>
+        <button type="button" class="btn btn--sm" data-action="shipping">배송 중</button>
+        <button type="button" class="btn btn--sm btn--lime" data-action="done">처리 완료</button>
+        <button type="button" class="btn btn--sm btn--danger" data-action="cancel">취소</button>
+      </div>
+    </div>
+
+    <!-- 주문 목록 -->
+    <div class="table-wrap">
+      <table class="orders">
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="checkAll" aria-label="현재 결과 전체 선택" /></th>
+            <th>주문번호</th>
+            <th>주문일시</th>
+            <th>주문자</th>
+            <th>상품명</th>
+            <th>옵션</th>
+            <th class="num">금액</th>
+            <th>입금 상태</th>
+            <th>배송 상태</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="table-empty" id="empty" hidden>조건에 맞는 주문이 없습니다.</p>
+    </div>
+  </main>
+
+  <!-- 확인 모달 -->
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal__panel">
+      <h3 id="confirmTitle"></h3>
+      <p id="confirmDesc"></p>
+      <div class="confirm-list" id="confirmList"></div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--sm" data-close>닫기</button>
+        <button type="button" class="btn btn--sm btn--black" id="confirmOk">실행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 결과 모달 -->
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal__panel">
+      <h3 id="resultTitle">처리 결과</h3>
+      <div class="result-stats" id="resultStats"></div>
+      <div id="resultFails"></div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--sm btn--black" data-close>확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/auth.js?v=2"></script>
+</body>
+</html>

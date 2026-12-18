@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>향이네 농장</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon/favicon-48.png" />
+    <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png" />
+    <meta name="description" content="향이네 농장 주문 내역 — 입금·배송 상태 확인" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="css/style.css?v=16" />
+    <link rel="stylesheet" href="css/about.css?v=12" />
+  </head>
+  <body data-page="orders">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="logo"><img class="logo__img" src="img/logo-nav.png" alt="" width="50" height="36" />향이네 농장</a>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html">Home</a>
+          <a href="catalog.html">Catalog</a>
+          <a href="about.html">About</a>
+          <a href="support.html">Support</a>
+          <a href="orders.html" class="is-active" aria-current="page">Orders</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="about orders">
+      <div class="container">
+        <h1 class="section-title about__title">Orders</h1>
+        <p class="orders__lead">이 기기에서 주문한 내역이에요. 입금·배송 상태를 확인할 수 있어요.</p>
+
+        <div class="orders__bar">
+          <span id="ordersCount" class="orders__count"></span>
+        </div>
+        <div id="ordersList" class="orders__list" aria-live="polite"></div>
+
+        <section class="orders__find" aria-labelledby="findTitle">
+          <h2 id="findTitle">주문을 찾을 수 없나요?</h2>
+          <p>다른 기기에서 주문했거나 브라우저 기록을 지웠다면, 주문번호와 연락처로 찾을 수 있어요.</p>
+          <form id="findForm" class="orders__form" novalidate>
+            <label class="sr-only" for="findNo">주문번호</label>
+            <input class="input" id="findNo" name="no" placeholder="주문번호 (예: HF20261218-0001)" autocomplete="off" required />
+            <label class="sr-only" for="findPhone">연락처</label>
+            <input class="input" id="findPhone" name="phone" inputmode="tel" placeholder="주문할 때 적은 연락처" autocomplete="tel" required />
+            <button type="submit" class="btn btn--black">찾기</button>
+          </form>
+          <p class="orders__msg" id="findMsg" role="status"></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- 삭제 확인 팝업 -->
+    <div class="modal" id="removeModal" role="alertdialog" aria-modal="true" aria-labelledby="removeTitle" aria-describedby="removeDesc">
+      <div class="modal__panel modal__panel--sm">
+        <h3 id="removeTitle">정말 삭제하시겠습니까?</h3>
+        <p id="removeDesc">이 기기의 주문 목록에서만 사라지고, 주문은 취소되지 않아요.</p>
+        <div class="modal__actions">
+          <button type="button" class="btn" data-close>취소</button>
+          <button type="button" class="btn btn--black" id="removeOk">삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+    <!-- ============ FOOTER (Doggy 구조) ============ -->
+
+    <footer class="site-footer" id="footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-wordmark" aria-label="향이네 농장 홈">Hyang<span class="wm-i">i</span>ne</a>
+            <a href="admin.html" class="footer-secret" aria-label="관리자" tabindex="-1"></a>
+          </div>
+          <nav class="footer-nav" aria-label="하단 메뉴">
+            <a href="index.html">Home</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="about.html">About</a>
+            <a href="support.html">Support</a>
+            <a href="orders.html">Orders</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/hyangsfarm" target="_blank" rel="noopener noreferrer" aria-label="향이네 농장 인스타그램 (새 창)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://pf.kakao.com/_INznn" target="_blank" rel="noopener noreferrer" aria-label="향이네 농장 카카오톡 채널 (새 창)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C6.9 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.5.1.9.1 1.4.1 5.1 0 9-3.2 9-7.1S17.1 4 12 4z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <div class="footer-meta__row">
+            <span>향이네 농장 · 제주 서귀포 · 감귤 산지 직송 · <a href="privacy.html">개인정보처리방침</a></span>
+            <span>© 2026 HYANGINE FARM</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/data.js?v=4"></script>
+    <script src="js/orders.js?v=3"></script>
+  </body>
+</html>
