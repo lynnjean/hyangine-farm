@@ -69,7 +69,7 @@ const PRODUCTS = [
     en: 'Dalkomi 9K',
     variety: '달코미',
     name: '달코미 9K',
-    summary: '이름처럼 달콤한 향이네 농장의 대표 감귤 · 넉넉한 9kg 박스.',
+    summary: '이름처럼 달콤한 향이네 농장의 대표 감귤',
     image: 'img/dalcomi/90k-web.jpg',
     options: [
       { label: '9K', price: 87000 },
@@ -82,7 +82,7 @@ const PRODUCTS = [
     en: 'Dalkomi 4.5K',
     variety: '달코미',
     name: '달코미 4.5K',
-    summary: '이름처럼 달콤한 향이네 농장의 대표 감귤 · 알맞은 4.5kg 박스.',
+    summary: '이름처럼 달콤한 향이네 농장의 대표 감귤',
     image: 'img/dalcomi/45k-web.jpg',
     options: [
       { label: '4.5K', price: 47000 },
