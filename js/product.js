@@ -91,7 +91,7 @@
       <section class="pdp-row pdp-story">
         <div class="pdp-story__text">
           <span class="eyebrow">Hand Picked</span>
-          <p class="pdp-text">모든 과일은 향이네 가족이 직접 손으로 수확하고 선별합니다. 따뜻한 하우스 햇살 아래 나무에서 완숙된 ${product.variety}만 골라, 상처 없이 한 알씩 상자에 담습니다.</p>
+          <p class="pdp-text">모든 과일은 향이네 가족이 직접 손으로 수확하고 선별합니다. 따뜻한 하우스 햇살 아래 나무에서 완숙된 ${product.variety}만 골라, 한 알씩 상자에 담습니다.</p>
         </div>
       </section>
 
